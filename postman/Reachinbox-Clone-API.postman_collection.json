@@ -1,0 +1,684 @@
+{
+  "info": {
+    "name": "Reachinbox Clone API",
+    "description": "Complete API collection for the Reachinbox Clone email aggregator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/../health",
+              "host": ["{{baseUrl}}", "..", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Email Management",
+      "item": [
+        {
+          "name": "Search Emails",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails?page=1&limit=20&sortBy=date&sortOrder=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "date"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "desc"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Emails with Query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails?q=meeting&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "meeting"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Email by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "email-id-here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Email",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isRead\": true,\n  \"isStarred\": true,\n  \"isImportant\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "email-id-here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Email",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "email-id-here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Email Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/stats/overview",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "stats", "overview"]
+            }
+          }
+        },
+        {
+          "name": "Get Emails by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/category/Interested?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "category", "Interested"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Emails by Account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/account/account_1?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "account", "account_1"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Emails by Folder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/folder/INBOX?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "folder", "INBOX"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Update Emails",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailIds\": [\"email-id-1\", \"email-id-2\"],\n  \"updates\": {\n    \"isRead\": true,\n    \"isStarred\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/bulk/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "bulk", "update"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Delete Emails",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailIds\": [\"email-id-1\", \"email-id-2\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/bulk/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "bulk", "delete"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Advanced Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"meeting tomorrow\",\n  \"category\": \"Interested\",\n  \"isRead\": false,\n  \"page\": 1,\n  \"limit\": 20,\n  \"sortBy\": \"date\",\n  \"sortOrder\": \"desc\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/search/advanced",
+              "host": ["{{baseUrl}}"],
+              "path": ["search", "advanced"]
+            }
+          }
+        },
+        {
+          "name": "Quick Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search/quick?q=urgent&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["search", "quick"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "urgent"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Sender",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search/sender/john@example.com?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["search", "sender", "john@example.com"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Recipient",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search/recipient/team@company.com?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["search", "recipient", "team@company.com"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search by Date Range",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search/date-range?from=2024-01-01T00:00:00.000Z&to=2024-01-31T23:59:59.999Z&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["search", "date-range"],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2024-01-01T00:00:00.000Z"
+                },
+                {
+                  "key": "to",
+                  "value": "2024-01-31T23:59:59.999Z"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Suggestions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/search/suggestions?q=meet",
+              "host": ["{{baseUrl}}"],
+              "path": ["search", "suggestions"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "meet"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Features",
+      "item": [
+        {
+          "name": "Categorize Email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai/categorize/:emailId",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "categorize", ":emailId"],
+              "variable": [
+                {
+                  "key": "emailId",
+                  "value": "email-id-here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Generate Reply",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"context\": \"I am applying for a job position. If the lead is interested, share the meeting booking link: https://cal.com/example\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/reply/:emailId",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "reply", ":emailId"],
+              "variable": [
+                {
+                  "key": "emailId",
+                  "value": "email-id-here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Analyze Sentiment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai/sentiment/:emailId",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "sentiment", ":emailId"],
+              "variable": [
+                {
+                  "key": "emailId",
+                  "value": "email-id-here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Bulk Categorize",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailIds\": [\"email-id-1\", \"email-id-2\", \"email-id-3\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/categorize/bulk",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "categorize", "bulk"]
+            }
+          }
+        },
+        {
+          "name": "Get AI Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "status"]
+            }
+          }
+        },
+        {
+          "name": "Test AI",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai/test",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "test"]
+            }
+          }
+        },
+        {
+          "name": "Get Categorization Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ai/stats/categorization",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "stats", "categorization"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks & Notifications",
+      "item": [
+        {
+          "name": "Test Slack Connection",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/test/slack",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "test", "slack"]
+            }
+          }
+        },
+        {
+          "name": "Test Webhook Connection",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/test/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "test", "webhook"]
+            }
+          }
+        },
+        {
+          "name": "Send Slack Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Test message from Reachinbox Clone\",\n  \"channel\": \"#general\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/slack/message",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "slack", "message"]
+            }
+          }
+        },
+        {
+          "name": "Send Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payload\": {\n    \"event\": \"test\",\n    \"timestamp\": \"2024-01-01T00:00:00.000Z\",\n    \"message\": \"Test webhook from Reachinbox Clone\"\n  },\n  \"url\": \"https://webhook.site/your-unique-url\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/webhook/send",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "webhook", "send"]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook Config",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/config",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "config"]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/logs?limit=50&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "logs"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Webhook Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Receive Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"email.interested\",\n  \"timestamp\": \"2024-01-01T00:00:00.000Z\",\n  \"data\": {\n    \"emailId\": \"test-email-id\",\n    \"subject\": \"Test Email\",\n    \"from\": \"test@example.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/webhooks/receive",
+              "host": ["{{baseUrl}}"],
+              "path": ["webhooks", "receive"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

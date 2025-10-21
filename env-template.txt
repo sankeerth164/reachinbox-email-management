@@ -1,0 +1,23 @@
+# Copy this to .env file in the root directory
+
+# Server Configuration
+PORT=5000
+NODE_ENV=development
+
+# Google OAuth Configuration
+GOOGLE_CLIENT_ID=your-google-client-id-here
+GOOGLE_CLIENT_SECRET=your-google-client-secret-here
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
+
+# Session Secret
+SESSION_SECRET=your-session-secret-key-here
+
+# Anthropic AI
+ANTHROPIC_API_KEY=your-anthropic-api-key-here
+
+# Elasticsearch
+ELASTICSEARCH_URL=http://localhost:9200
+ELASTICSEARCH_INDEX=emails
+
+# MongoDB
+MONGODB_URI=mongodb://localhost:27017/reachinbox
